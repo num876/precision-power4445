@@ -9,103 +9,160 @@ import comsImg from '../../assets/coms-mockup.webp';
 export const projects = [
     {
         id: "lumina",
+        num: "01",
+        year: "2026",
+        filterGroup: "local",
         title: "Lumina Dental Studio",
-        category: "Healthcare & Clinic Web Design",
+        category: "Healthcare & Clinic",
         result: "Live Calendar Booking",
-        description: "A clean, modern dental clinic website and patient booking experience. Built with a bespoke interactive calendar and real-time database to eliminate scheduling friction and maximize patient conversions.",
-        problem: "Traditional clinic websites rely on slow contact forms or phone-only booking, causing patient drop-off and front-desk friction.",
-        solution: "Engineered an intuitive, mobile-optimized booking interface with live appointment confirmation and a calm, clinical visual aesthetic.",
-        tags: ["Bespoke UI", "React", "Live Booking"],
+        description: "A calm, patient-friendly clinic website with a built-in appointment calendar so patients can book a slot in under a minute without ringing reception.",
+        problem: "Most dental clinics rely on slow enquiry forms or phone-only booking, which leads to missed calls and patients dropping off after hours.",
+        solution: "Built an interactive booking calendar backed by a live database, paired with a clean clinical layout that works smoothly on mobile.",
+        deliverables: ["Custom React UI", "Live Appointment Calendar", "Mobile Booking Flow"],
+        devNote: "I kept the colour palette warm and unhurried—most dental sites feel cold or dated, which makes anxious patients bounce before booking.",
+        tags: ["React", "Live Booking", "Bespoke UI"],
         image: luminaImg,
         link: "https://v0-lumina-dental-landing-page-blond.vercel.app/",
-        color: "var(--accent-lumina)"
+        color: "#e07a38"
     },
     {
         id: "oxford",
+        num: "02",
+        year: "2026",
+        filterGroup: "sports",
         title: "Oxford Wrestling Academy",
-        category: "Sports & Academy Web Design",
+        category: "Sports & Academy",
         result: "Fast-Load Enrollment",
-        description: "A bold, dynamic membership website engineered for speed and conversion during seasonal registration surges. Combines high-impact visual design with streamlined athlete onboarding.",
-        problem: "Sports academies often face site slowdowns and confusing registration funnels during peak enrollment periods.",
-        solution: "Designed a high-contrast, mobile-first website with sub-second page loads and seamless digital registration to convert visitors into active members.",
-        tags: ["Mobile-First", "High Performance", "Membership UI"],
+        description: "A fast, high-contrast membership site built for Oxford Wrestling Academy to handle seasonal intake spikes and turn local visitors into trial members.",
+        problem: "Local clubs often lose prospective members to buried timetables, slow pages, and confusing sign-up forms on phones.",
+        solution: "Structured clear class schedules, upfront coaching info, and a lightweight mobile sign-up flow that loads in under a second.",
+        deliverables: ["Mobile-First Architecture", "Class Timetable UI", "Trial Sign-Up Flow"],
+        devNote: "Built right here in Oxford—the priority was making sure someone searching on 4G outside the gym can see tonight's class time and book in two taps.",
+        tags: ["Mobile-First", "Performance", "Membership UI"],
         image: oxfordImg,
-        link: "https://v0-website-improvement-suggestions-tau.vercel.app/",
-        color: "var(--accent-oxford)"
+        link: "https://www.oxfordwrestlingacademy.com/",
+        color: "#f59e0b"
     },
     {
-        id: "contextly",
-        title: "Contextly",
-        category: "AI SaaS & Outreach Platform",
-        result: "Automated Lead Intelligence",
-        description: "An AI-powered sales intelligence web application that analyzes prospect URLs to generate hyper-personalized cold outreach emails and book client meetings.",
-        problem: "Generic cold outreach suffers from low open and reply rates, while manually researching prospect websites and writing custom pitches takes hours.",
-        solution: "Engineered a streamlined, conversion-first web application interface featuring live URL website scraping, AI personalization pipelines, and real-time Supabase data persistence.",
-        tags: ["Next.js", "AI Integration", "Supabase", "SaaS UI"],
-        image: contextlyImg,
-        link: "https://v0-contextly-alpha.vercel.app/",
-        color: "#818cf8"
-    },
-    {
-        id: "lexis",
-        title: "Lexis AI",
-        category: "AI Content & Writing Platform",
-        result: "Multi-Format AI Generation",
-        description: "A modern SaaS platform and AI-powered writing assistant engineered for creators and businesses to ideate, draft, and publish high-converting blogs, emails, and social content.",
-        problem: "Content creation workflows are fragmented across multiple tools, leading to writer's block, inconsistent brand voice, and hours lost in draft revisions.",
-        solution: "Built an intuitive, dark-mode web application with rapid AI generation pipelines, versatile template controls, and frictionless export workflows.",
-        tags: ["Next.js", "AI Assistant", "Tailwind CSS", "SaaS"],
-        image: lexisImg,
-        link: "https://v0-lexis-ai-backend-ruddy.vercel.app/",
-        color: "#3b82f6"
+        id: "coms",
+        num: "03",
+        year: "2026",
+        filterGroup: "local",
+        title: "Central Oxford Mosque Society",
+        category: "Community & PWA",
+        result: "Live Timetable & PWA",
+        description: "An installable community web app for Oxford's central mosque featuring daily prayer times, a Zakat calculator, and a CMS for instant updates.",
+        problem: "Community organisations often get stuck with outdated static pages that are hard to read on phones and slow to update for daily schedules.",
+        solution: "Built a Progressive Web App synced with Sanity CMS so daily prayer times stay accurate and volunteers can publish notices from anywhere.",
+        deliverables: ["Installable PWA", "Sanity CMS Integration", "Zakat Calculator"],
+        devNote: "Designed specifically so non-technical volunteers can update Ramadan or Eid schedules in 30 seconds from their phone without touching code.",
+        tags: ["React / Vite", "PWA", "Sanity CMS", "Oxford, UK"],
+        image: comsImg,
+        link: "https://coms-website-omega.vercel.app/",
+        color: "#14b8a6"
     },
     {
         id: "counter-combat",
+        num: "04",
+        year: "2026",
+        filterGroup: "sports",
         title: "Counter Combat Club",
-        category: "Martial Arts & Combat Sports",
-        result: "Direct Trial Booking Flow",
-        description: "A high-octane, mobile-first academy website for Birmingham's premier Sambo and MMA training centre, engineered for instant trial sign-ups via phone and WhatsApp.",
-        problem: "Traditional combat sports websites suffer from cluttered layouts, buried timetables, and slow contact forms that deter prospective students.",
-        solution: "Designed a high-contrast, action-packed visual presence with prominent coach credentials, clear class schedules, and single-tap trial booking.",
-        tags: ["Next.js", "Sports Web Design", "Tailwind CSS", "Mobile-First"],
+        category: "Martial Arts & MMA",
+        result: "Direct Trial Booking",
+        description: "A bold, mobile-first website for Birmingham's Sambo and MMA training centre, focused on getting new starters straight onto the mat via WhatsApp or phone.",
+        problem: "Combat sports sites are notorious for cluttered menus and slow contact forms that put off first-time visitors.",
+        solution: "Put coach credentials, clear weekly schedules, and single-tap trial booking front and centre on every screen size.",
+        deliverables: ["Next.js Build", "Coach & Schedule Pages", "WhatsApp Trial CTA"],
+        devNote: "Parents and beginners check two things first: who is coaching and what time is the beginner session. Both sit above the fold on mobile.",
+        tags: ["Next.js", "Tailwind CSS", "Mobile-First"],
         image: counterCombatImg,
         link: "https://counter-combat-club.vercel.app/",
         color: "#ef4444"
     },
     {
         id: "forma",
+        num: "05",
+        year: "2026",
+        filterGroup: "sports",
         title: "Forma",
-        category: "Sports Media & Neobrutalist Web Platform",
-        result: "Live Scores & Historical Archives",
-        description: "A bold neobrutalist digital publication and web application dedicated to football culture, live fixture telemetry, breaking news, and tactical history.",
-        problem: "Mainstream sports media sites are overwhelmed with intrusive ads, sluggish trackers, and cluttered navigation that disrupt reading.",
-        solution: "Engineered an aesthetic neobrutalist web app featuring real-time match scoreboards, crisp editorial typography, and high-speed archival exploration.",
-        tags: ["Next.js", "Neobrutalism", "Tailwind CSS", "Live Scores"],
+        category: "Football Media & Live Scores",
+        result: "Live Scores & Archives",
+        description: "A neobrutalist football publication and web app combining live match scoreboards, tactical writing, and historical fixture archives without ad clutter.",
+        problem: "Mainstream football score sites are packed with pop-up ads and trackers that slow down reading on mobile.",
+        solution: "Crafted a sharp editorial layout with live fixture telemetry, clean match pages, and fast archival search.",
+        deliverables: ["Neobrutalist Editorial UI", "Live Scoreboard Feed", "Fixture Archive"],
+        devNote: "Wanted a football site that feels like an independent print magazine—thick rules, crisp tabular numbers for scores, and zero ad noise.",
+        tags: ["Next.js", "Neobrutalism", "Live Scores"],
         image: formaImg,
         link: "https://forma-two-navy.vercel.app/",
         color: "#fbbf24"
     },
     {
-        id: "coms",
-        title: "Central Oxford Mosque Society",
-        category: "Community Platform & PWA",
-        result: "Live Timetable & PWA Architecture",
-        description: "A modern, mobile-first community web portal and progressive web application for Oxford's central mosque, featuring dynamic prayer timetables, Zakat calculation tools, and Sanity CMS.",
-        problem: "Community organizations often struggle with outdated static sites that lack mobile responsiveness and fail to provide fast daily access to prayer timetables.",
-        solution: "Developed an installable PWA with real-time prayer schedule synchronization, an intuitive donation and Zakat calculator, and an integrated headless CMS for instant community updates.",
-        tags: ["React / Vite", "PWA", "Sanity CMS", "Oxford, UK"],
-        image: comsImg,
-        link: "https://coms-website-omega.vercel.app/",
-        color: "#14b8a6"
+        id: "contextly",
+        num: "06",
+        year: "2025",
+        filterGroup: "saas",
+        title: "Contextly",
+        category: "SaaS & Outreach Tool",
+        result: "Automated Lead Research",
+        description: "A sales intelligence web app that reads a prospect's live website to draft tailored outreach emails and track replies in one clean workspace.",
+        problem: "Writing genuine, researched outreach emails takes hours manually, while generic templates get ignored.",
+        solution: "Built a clean SaaS interface connecting live URL scraping, custom prompt pipelines, and real-time Supabase persistence.",
+        deliverables: ["Next.js App Router", "URL Scraping Pipeline", "Supabase Auth & DB"],
+        devNote: "Focused heavily on keeping the dashboard calm—showing only the prospect's context and the editable draft side-by-side.",
+        tags: ["Next.js", "AI Integration", "Supabase"],
+        image: contextlyImg,
+        link: "https://v0-contextly-alpha.vercel.app/",
+        color: "#818cf8"
+    },
+    {
+        id: "lexis",
+        num: "07",
+        year: "2025",
+        filterGroup: "saas",
+        title: "Lexis AI",
+        category: "SaaS Writing Workspace",
+        result: "Multi-Format Drafting",
+        description: "A distraction-free writing workspace for founders and creators to draft, refine, and export blog posts, newsletters, and product copy.",
+        problem: "Writing tools often bury simple drafting workflows under dozens of cluttered menus and popups.",
+        solution: "Built a focused dark-mode editor with reusable brand-voice presets and one-click markdown/HTML export.",
+        deliverables: ["Next.js Editor UI", "Template Presets", "Clean Export Flow"],
+        devNote: "Treated typography and line-length as the main UI feature so long-form editing actually feels comfortable.",
+        tags: ["Next.js", "Tailwind CSS", "SaaS UI"],
+        image: lexisImg,
+        link: "https://v0-lexis-ai-backend-ruddy.vercel.app/",
+        color: "#3b82f6"
     }
 ];
 
-export const renderProjects = () => {
+export const renderProjects = (filter = 'all', view = 'grid') => {
     const projectGrid = document.querySelector('.project-grid');
     if (!projectGrid) return;
 
-    projectGrid.innerHTML = projects.map((project, index) => `
-        <article class="project-card reveal" data-tilt data-id="${project.id}">
+    const filtered = filter === 'all'
+        ? projects
+        : projects.filter(p => p.filterGroup === filter);
+
+    projectGrid.classList.toggle('project-list-view', view === 'list');
+
+    if (view === 'list') {
+        projectGrid.innerHTML = filtered.map((project) => `
+            <article class="project-row-item" data-id="${project.id}" tabindex="0" role="button" aria-label="Open ${project.title} case study">
+                <span class="project-row-num mono">${project.num}</span>
+                <div class="project-row-main">
+                    <h3 class="project-row-title">${project.title}</h3>
+                    <span class="project-row-cat">${project.category}</span>
+                </div>
+                <span class="project-row-result mono">${project.result}</span>
+                <span class="project-row-year mono">${project.year}</span>
+                <span class="project-row-arrow" aria-hidden="true">&#8599;</span>
+            </article>
+        `).join('');
+        return;
+    }
+
+    projectGrid.innerHTML = filtered.map((project, index) => `
+        <article class="project-card reveal active" data-tilt data-id="${project.id}">
             <div class="project-image-link" style="cursor: pointer;">
                 <div class="project-image-container">
                     <img src="${project.image}" 
@@ -118,12 +175,15 @@ export const renderProjects = () => {
                          ${index === 0 ? 'fetchpriority="high"' : ''}>
                     <div class="project-result-badge">${project.result}</div>
                     <div class="project-overlay">
-                        <span class="btn btn-primary btn-sm">Technical Brief</span>
+                        <span class="btn btn-primary btn-sm">Read Case Study</span>
                     </div>
                 </div>
             </div>
             <div class="project-info">
-                <div class="project-category" style="color: ${project.color}; text-transform: uppercase; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em; margin-bottom: 5px;">${project.category}</div>
+                <div class="project-meta-row">
+                    <span class="project-category" style="color: ${project.color};">${project.category}</span>
+                    <span class="project-year mono">${project.num} / ${project.year}</span>
+                </div>
                 <h3 class="project-title">${project.title}</h3>
                 <p class="project-desc">${project.description}</p>
                 <div class="project-tags">

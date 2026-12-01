@@ -227,8 +227,10 @@ const MOBILE_REVEAL_TARGETS = [
     '.expertise-row > *',
     '.outcome-box',
     '.project-card',
+    '.work-controls',
     '.faq-item',
     '.footer-title',
+    '.contact-direct-card',
     '.contact-form-container',
 ].join(',');
 

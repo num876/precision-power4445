@@ -1,8 +1,6 @@
 /**
- * Precision & Power - Main Entry Point
+ * Built by Numayr - Main Entry Point
  * -----------------------------------
- * This file serves as the main orchestrator, importing and initializing
- * all functional modules for the portfolio.
  */
 
 import { initScroll } from './src/js/scroll.js';
@@ -10,7 +8,10 @@ import { renderProjects } from './src/js/projects.js';
 import { 
     initNavigation, 
     initModals,
-    initFAQAccordion
+    initFAQAccordion,
+    initOxfordClock,
+    initProjectFilters,
+    initCopyEmail
 } from './src/js/ui.js';
 import { 
     initRevealAnimations, 
@@ -23,7 +24,6 @@ import {
 } from './src/js/animations.js';
 import { initContactForm } from './src/js/forms.js';
 
-// Initialize all modules once the DOM is ready
 document.addEventListener('DOMContentLoaded', () => {
     // 1. Core behavior
     initScroll();
@@ -32,7 +32,10 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProjects();
     
     // 3. UI logic
+    initOxfordClock();
     initNavigation();
+    initProjectFilters();
+    initCopyEmail();
     initModals();
     initFAQAccordion();
     
@@ -48,25 +51,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // 5. Functional components
     initContactForm();
 
-    // Delegate project clicks for dynamic content
+    // Delegate project clicks for both Grid Cards and Index List Rows
     const projectGrid = document.querySelector('.project-grid');
     if (projectGrid) {
         projectGrid.addEventListener('click', (e) => {
             const card = e.target.closest('.project-card');
             const imageLink = e.target.closest('.project-image-link');
-            
+            const row = e.target.closest('.project-row-item');
+
             if (card && imageLink && window.openProjectModal) {
                 window.openProjectModal(card.dataset.id);
+            } else if (row && window.openProjectModal) {
+                window.openProjectModal(row.dataset.id);
+            }
+        });
+
+        projectGrid.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                const row = e.target.closest('.project-row-item');
+                if (row && window.openProjectModal) {
+                    e.preventDefault();
+                    window.openProjectModal(row.dataset.id);
+                }
             }
         });
     }
 
-    // Handle global resize events for dynamic layout adjustments if needed
     let lastWidth = window.innerWidth;
     window.addEventListener('resize', () => {
         const currentWidth = window.innerWidth;
         if ((lastWidth <= 768 && currentWidth > 768) || (lastWidth > 768 && currentWidth <= 768)) {
-            // Potential reload or logic toggle for responsive transitions
             lastWidth = currentWidth;
         }
     });

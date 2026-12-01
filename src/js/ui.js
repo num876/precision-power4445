@@ -1,6 +1,26 @@
 import { isMobile, hapticFeedback } from './utils.js';
-import { projects } from './projects.js';
+import { projects, renderProjects } from './projects.js';
 import { stopScroll, startScroll } from './scroll.js';
+
+export const initOxfordClock = () => {
+    const targets = document.querySelectorAll('[data-oxford-clock]');
+    if (!targets.length) return;
+
+    const fmt = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Europe/London',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+    });
+
+    const update = () => {
+        const timeStr = fmt.format(new Date());
+        targets.forEach(el => { el.textContent = timeStr; });
+    };
+
+    update();
+    setInterval(update, 30000);
+};
 
 export const initNavigation = () => {
     const navbar = document.querySelector('.navbar');
@@ -58,6 +78,66 @@ export const initNavigation = () => {
     }
 };
 
+export const initProjectFilters = () => {
+    const filterBtns = document.querySelectorAll('.filter-pill');
+    const viewBtns = document.querySelectorAll('.view-toggle-btn');
+    if (!filterBtns.length && !viewBtns.length) return;
+
+    let activeFilter = 'all';
+    let activeView = 'grid';
+
+    const update = () => {
+        renderProjects(activeFilter, activeView);
+    };
+
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeFilter = btn.dataset.filter || 'all';
+            hapticFeedback(10);
+            update();
+        });
+    });
+
+    viewBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+            viewBtns.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            activeView = btn.dataset.view || 'grid';
+            hapticFeedback(10);
+            update();
+        });
+    });
+};
+
+export const initCopyEmail = () => {
+    const copyBtns = document.querySelectorAll('[data-copy-email]');
+    if (!copyBtns.length) return;
+
+    copyBtns.forEach(btn => {
+        btn.addEventListener('click', async () => {
+            const email = btn.dataset.copyEmail;
+            const label = btn.querySelector('.copy-label');
+            try {
+                await navigator.clipboard.writeText(email);
+                if (label) {
+                    const prev = label.textContent;
+                    label.textContent = 'Copied to clipboard';
+                    btn.classList.add('copied');
+                    setTimeout(() => {
+                        label.textContent = prev;
+                        btn.classList.remove('copied');
+                    }, 2200);
+                }
+                hapticFeedback(15);
+            } catch {
+                window.location.href = `mailto:${email}`;
+            }
+        });
+    });
+};
+
 export const initModals = () => {
     const modal = document.querySelector('#project-modal');
     const modalContent = document.querySelector('.modal-content');
@@ -66,32 +146,62 @@ export const initModals = () => {
     if (!modal) return;
 
     window.openProjectModal = (projectId) => {
-        const project = projects.find(p => p.id === projectId);
-        if (!project) return;
+        const idx = projects.findIndex(p => p.id === projectId);
+        if (idx === -1) return;
+        const project = projects[idx];
+        const prevProject = projects[(idx - 1 + projects.length) % projects.length];
+        const nextProject = projects[(idx + 1) % projects.length];
 
         const modalBody = document.querySelector('.modal-body');
-        const isSmallMobile = window.innerWidth < 480;
-        
         modalBody.innerHTML = `
-            <div class="modal-category" style="color: ${project.color}; text-transform: uppercase; font-size: 0.75rem; font-weight: 700; margin-bottom: 5px;">${project.category}</div>
-            <h2 class="modal-title" style="margin-bottom: var(--spacing-sm); font-size: ${isSmallMobile ? '1.4rem' : '2rem'}; line-height: 1.2;">${project.title}</h2>
-            <p style="font-size: 0.95rem; color: var(--text-main); line-height: 1.6; margin-bottom: var(--spacing-md); opacity: 0.9;">${project.description}</p>
-            
-            <div class="modal-grid" style="display: grid; grid-template-columns: ${isMobile() ? '1fr' : '1fr 1fr'}; gap: var(--spacing-sm); margin-bottom: var(--spacing-md); background: rgba(255,255,255,0.03); padding: 16px; border-radius: 12px; border: 1px solid var(--glass-border);">
+            <div class="modal-top-meta">
+                <span class="modal-category" style="color: ${project.color};">${project.num} / ${project.category}</span>
+                <span class="modal-year mono">${project.year} &bull; ${project.result}</span>
+            </div>
+            <h2 class="modal-title">${project.title}</h2>
+            <p class="modal-lead">${project.description}</p>
+
+            <div class="modal-preview-wrap">
+                <img src="${project.image}" alt="${project.title} preview" class="modal-preview-img" loading="lazy">
+            </div>
+
+            <div class="modal-grid">
                 <div class="modal-col">
-                    <h4 style="color: var(--accent-primary); margin-bottom: 4px; font-size: 0.85rem; text-transform: uppercase;">Project Challenge</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">${project.problem}</p>
+                    <h4 class="modal-col-heading">The Brief</h4>
+                    <p>${project.problem}</p>
                 </div>
                 <div class="modal-col">
-                    <h4 style="color: #4ade80; margin-bottom: 4px; font-size: 0.85rem; text-transform: uppercase;">Delivered Solution</h4>
-                    <p style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.5;">${project.solution}</p>
+                    <h4 class="modal-col-heading modal-col-heading-accent">What I Built</h4>
+                    <p>${project.solution}</p>
                 </div>
             </div>
 
-            <div style="text-align: center; margin-top: var(--spacing-sm);">
-                <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: ${isMobile() ? '100%' : 'auto'}; min-height: 48px; display: inline-flex; align-items: center; justify-content: center;">Visit Live Website &rarr;</a>
+            <div class="modal-dev-note">
+                <span class="dev-note-label mono">Developer's Note</span>
+                <p>"${project.devNote}"</p>
+            </div>
+
+            <div class="modal-deliverables">
+                ${(project.deliverables || project.tags).map(d => `<span class="deliverable-tag">${d}</span>`).join('')}
+            </div>
+
+            <div class="modal-footer-actions">
+                <div class="modal-nav-group">
+                    <button type="button" class="btn btn-outline btn-sm modal-step-btn" data-jump-project="${prevProject.id}">&larr; ${prevProject.title.split(' ')[0]}</button>
+                    <button type="button" class="btn btn-outline btn-sm modal-step-btn" data-jump-project="${nextProject.id}">${nextProject.title.split(' ')[0]} &rarr;</button>
+                </div>
+                <a href="${project.link}" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Visit Live Site &nearr;</a>
             </div>
         `;
+
+        modalBody.querySelectorAll('[data-jump-project]').forEach(btn => {
+            btn.addEventListener('click', () => {
+                hapticFeedback(10);
+                if (modalContent) modalContent.scrollTop = 0;
+                window.openProjectModal(btn.dataset.jumpProject);
+            });
+        });
+
         modal.classList.add('active');
         document.body.style.overflow = 'hidden';
         stopScroll();
@@ -118,8 +228,6 @@ export const initModals = () => {
         modalContent.addEventListener('touchend', (e) => {
             const touchEndY = e.changedTouches[0].clientY;
             const swipeDistance = touchEndY - touchStartY;
-            
-            // Close if swipe distance is > 80px and user is scrolled to top of modal
             if (swipeDistance > 80 && modalContent.scrollTop <= 5) {
                 closeModal();
             }
