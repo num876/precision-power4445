@@ -173,7 +173,6 @@ export const renderProjects = (filter = 'all', view = 'grid') => {
                          loading="${index < 2 ? 'eager' : 'lazy'}"
                          decoding="async"
                          ${index === 0 ? 'fetchpriority="high"' : ''}>
-                    <div class="project-result-badge">${project.result}</div>
                     <div class="project-overlay">
                         <span class="btn btn-primary btn-sm">Read Case Study</span>
                     </div>
@@ -186,8 +185,11 @@ export const renderProjects = (filter = 'all', view = 'grid') => {
                 </div>
                 <h3 class="project-title">${project.title}</h3>
                 <p class="project-desc">${project.description}</p>
-                <div class="project-tags">
-                    ${project.tags.map(tag => `<span>${tag}</span>`).join('')}
+                <div class="project-card-foot">
+                    <div class="project-tags">
+                        ${project.tags.map(tag => `<span>${tag}</span>`).join('')}
+                    </div>
+                    <span class="project-result-inline mono">${project.result}</span>
                 </div>
             </div>
         </article>

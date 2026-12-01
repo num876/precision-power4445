@@ -11,7 +11,9 @@ import {
     initFAQAccordion,
     initOxfordClock,
     initProjectFilters,
-    initCopyEmail
+    initCopyEmail,
+    initHeroSwitcher,
+    initScrollProgress
 } from './src/js/ui.js';
 import { 
     initRevealAnimations, 
@@ -32,7 +34,9 @@ document.addEventListener('DOMContentLoaded', () => {
     renderProjects();
     
     // 3. UI logic
+    initScrollProgress();
     initOxfordClock();
+    initHeroSwitcher();
     initNavigation();
     initProjectFilters();
     initCopyEmail();

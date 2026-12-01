@@ -1731,3 +1731,186 @@ textarea.form-input {
   .reveal, .reveal-child, .m-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .marquee-content { animation: none !important; }
 }
+
+/* ==========================================================================
+   17. EDITORIAL REFINEMENT PASS (Anti-Template Architecture)
+   ========================================================================== */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: var(--accent-primary);
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 10002;
+  pointer-events: none;
+}
+
+/* Editorial Eyebrow (Replaces Pill Badge) */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-primary);
+  margin-bottom: 22px;
+}
+.eyebrow-rule {
+  width: 28px;
+  height: 1px;
+  background: var(--accent-primary);
+  display: inline-block;
+}
+
+/* Featured Hero Switcher */
+.hero-preview-frame { border-radius: 6px; }
+.preview-switcher {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+.hero .preview-url {
+  max-width: 175px;
+  min-width: 0;
+}
+.preview-switcher::-webkit-scrollbar { display: none; }
+.preview-tab {
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.68rem;
+  padding: 4px 9px;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+.preview-tab:hover { color: var(--text-main); }
+.preview-tab.active {
+  color: var(--text-main);
+  background: var(--bg-dark);
+  border-color: var(--border-strong);
+}
+
+/* Calm Client Roster Strip */
+.client-roster {
+  border-bottom: 1px solid var(--border-hairline);
+  background: var(--bg-darker);
+  padding: 18px 0;
+}
+.client-roster-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.roster-label {
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+.roster-list {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 26px;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* Asymmetric Services Ledger */
+.services-ledger {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: 56px;
+  align-items: start;
+}
+.services-sticky-col {
+  position: sticky;
+  top: 104px;
+}
+.services-footnote {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-hairline);
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+.services-rows {
+  border-top: 1px solid var(--border-hairline);
+}
+.service-row {
+  display: grid;
+  grid-template-columns: 110px 1fr;
+  gap: 24px;
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border-hairline);
+  transition: border-color 0.25s ease;
+}
+.service-row:hover { border-bottom-color: var(--border-strong); }
+.service-row-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.service-link {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.78rem;
+  color: var(--accent-primary);
+}
+.service-link:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+/* About Portrait Caption (Replaces Floating Pill) */
+.about-image-wrapper { border-radius: 6px; padding: 10px 10px 14px; }
+.about-image-wrapper .about-img { border-radius: 4px; }
+.about-caption {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 4px 0;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* Sharper Architectural Cards & Unobstructed Project Thumbnails */
+.projects .project-card { border-radius: 6px; padding: 16px; }
+.projects .project-image-container { border-radius: 4px; }
+.project-card-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.project-result-inline {
+  font-size: 0.72rem;
+  color: var(--accent-primary);
+}
+.faq-item, .contact-direct-card, .contact-form-card, .modal .modal-content, .modal-preview-wrap {
+  border-radius: 6px;
+}
+
+@media screen and (max-width: 960px) {
+  .services-ledger { grid-template-columns: 1fr; gap: 28px; }
+  .services-sticky-col { position: static; }
+}
+
+@media screen and (max-width: 768px) {
+  .hero-eyebrow { font-size: 0.65rem; margin-bottom: 14px; }
+  .preview-url { display: none; }
+  .service-row { grid-template-columns: 1fr; gap: 12px; padding: 22px 0; }
+  .service-row-meta { flex-direction: row; align-items: center; justify-content: space-between; }
+  .roster-list { gap: 8px 16px; font-size: 0.72rem; }
+  .about-caption { flex-direction: column; gap: 2px; }
+}

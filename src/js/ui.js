@@ -2,6 +2,60 @@ import { isMobile, hapticFeedback } from './utils.js';
 import { projects, renderProjects } from './projects.js';
 import { stopScroll, startScroll } from './scroll.js';
 
+export const initHeroSwitcher = () => {
+    const tabs = document.querySelectorAll('.preview-tab');
+    const img = document.querySelector('#hero-preview-img');
+    const urlEl = document.querySelector('#hero-preview-url');
+    const linkEl = document.querySelector('#hero-preview-link');
+    const tagEl = document.querySelector('#hero-preview-tag');
+    const titleEl = document.querySelector('#hero-preview-title');
+    if (!tabs.length || !img) return;
+
+    tabs.forEach(tab => {
+        tab.addEventListener('click', () => {
+            const p = projects.find(item => item.id === tab.dataset.featuredId);
+            if (!p) return;
+            tabs.forEach(t => t.classList.remove('active'));
+            tab.classList.add('active');
+
+            img.src = p.image;
+            img.alt = `${p.title} built by Numayr`;
+            if (linkEl) {
+                linkEl.href = p.link;
+                linkEl.setAttribute('aria-label', `Explore ${p.title} live site`);
+            }
+            if (urlEl) {
+                urlEl.href = p.link;
+                urlEl.textContent = `${p.link.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')} \u2197`;
+            }
+            if (tagEl) tagEl.textContent = p.category.toUpperCase();
+            if (titleEl) titleEl.textContent = `${p.title} \u2014 ${p.result}`;
+            hapticFeedback(10);
+        });
+    });
+};
+
+export const initScrollProgress = () => {
+    const bar = document.querySelector('.scroll-progress');
+    if (!bar) return;
+
+    let ticking = false;
+    const update = () => {
+        ticking = false;
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const pct = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+        bar.style.transform = `scaleX(${pct})`;
+    };
+
+    window.addEventListener('scroll', () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(update);
+        }
+    }, { passive: true });
+    update();
+};
+
 export const initOxfordClock = () => {
     const targets = document.querySelectorAll('[data-oxford-clock]');
     if (!targets.length) return;

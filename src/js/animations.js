@@ -219,8 +219,9 @@ export const initMarqueePerformance = () => {
  */
 const MOBILE_REVEAL_TARGETS = [
     '.section-header',
-    '.tech-marquee',
-    '.service-card',
+    '.client-roster',
+    '.services-sticky-col',
+    '.service-row',
     '.process-item',
     '.about-image-wrapper',
     '.about-title', '.about-lead', '.about-bio',

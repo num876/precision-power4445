@@ -110,6 +110,7 @@
 <body>
     <!-- Subtle Tactile Grain -->
     <div class="grain-overlay" aria-hidden="true"></div>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
     <!-- Custom Cursor (Desktop Pointer Only) -->
     <div class="cursor-dot" aria-hidden="true"></div>
@@ -164,13 +165,11 @@
 
     <!-- Editorial Split Hero -->
     <header id="hero" class="hero">
-        <div class="hero-grid-bg" aria-hidden="true"></div>
-
         <div class="container hero-split">
             <div class="hero-text-stack">
-                <div class="hero-kicker-pill reveal">
-                    <span class="status-pulse-dot" aria-hidden="true"></span>
-                    <span class="hero-kicker-text">OXFORD, UK &middot; BOOKING NEW PROJECTS</span>
+                <div class="hero-eyebrow mono reveal">
+                    <span class="eyebrow-rule" aria-hidden="true"></span>
+                    <span>INDEPENDENT WEB STUDIO &mdash; OXFORD, UK</span>
                 </div>
 
                 <h1 class="hero-title" id="hero-title">
@@ -178,7 +177,7 @@
                 </h1>
                 
                 <p class="hero-subtitle" id="hero-subtitle">
-                    I'm Numayr Malik—an independent web designer and developer based in Oxford. I work 1-on-1 with founders, clinics, and local clubs to build fast, custom sites in weeks rather than months.
+                    I'm Numayr Malik. I partner 1-on-1 with founders, clinics, and local clubs to design and code fast, custom websites—shipped in weeks, without agency layers or template bloat.
                 </p>
 
                 <div class="hero-actions" id="hero-actions">
@@ -207,18 +206,23 @@
                 </div>
             </div>
 
-            <!-- Clean Editorial Featured Showcase -->
-            <div class="hero-preview-frame reveal" data-tilt>
+            <!-- Editorial Featured Showcase with Interactive Switcher -->
+            <div class="hero-preview-frame reveal">
                 <div class="preview-meta-bar">
-                    <span class="mono preview-label">FEATURED BUILD // 05</span>
-                    <a href="https://forma-two-navy.vercel.app/" target="_blank" rel="noopener noreferrer" class="mono preview-url">forma-two-navy.vercel.app &#8599;</a>
+                    <div class="preview-switcher mono" role="tablist" aria-label="Featured builds">
+                        <button type="button" class="preview-tab active" data-featured-id="forma">01 Forma</button>
+                        <button type="button" class="preview-tab" data-featured-id="lumina">02 Lumina</button>
+                        <button type="button" class="preview-tab" data-featured-id="oxford">03 Oxford</button>
+                        <button type="button" class="preview-tab" data-featured-id="coms">04 COMS</button>
+                    </div>
+                    <a href="https://forma-two-navy.vercel.app/" target="_blank" rel="noopener noreferrer" class="mono preview-url" id="hero-preview-url">forma-two-navy.vercel.app &#8599;</a>
                 </div>
-                <a href="https://forma-two-navy.vercel.app/" target="_blank" rel="noopener noreferrer" class="browser-body" aria-label="Explore Forma Football Media live site">
-                    <img src="assets/forma-mockup.webp" alt="Forma Football Culture & Live Scores Platform built by Numayr" class="hero-mockup-img" width="1440" height="900" fetchpriority="high">
+                <a href="https://forma-two-navy.vercel.app/" target="_blank" rel="noopener noreferrer" class="browser-body" id="hero-preview-link" aria-label="Explore Forma Football Media live site">
+                    <img src="assets/forma-mockup.webp" alt="Forma Football Culture & Live Scores Platform built by Numayr" class="hero-mockup-img" id="hero-preview-img" width="1440" height="900" fetchpriority="high">
                     <div class="browser-overlay-caption">
                         <div class="caption-content">
-                            <span class="caption-tag">SPORTS MEDIA &amp; LIVE SCORES</span>
-                            <span class="caption-title">Forma — Football Culture &amp; Live Match Platform</span>
+                            <span class="caption-tag" id="hero-preview-tag">SPORTS MEDIA &amp; LIVE SCORES</span>
+                            <span class="caption-title" id="hero-preview-title">Forma — Football Culture &amp; Live Match Platform</span>
                         </div>
                         <span class="caption-btn">Open Live Site &rarr;</span>
                     </div>
@@ -227,82 +231,64 @@
         </div>
     </header>
 
-    <!-- Client & Industry Ticker -->
-    <div class="tech-marquee reveal" aria-label="Recent client platforms">
-        <div class="marquee-content mono">
-            <div class="tech-item">LUMINA DENTAL STUDIO</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">OXFORD WRESTLING ACADEMY</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">CENTRAL OXFORD MOSQUE SOCIETY</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">COUNTER COMBAT CLUB</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">FORMA FOOTBALL</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">CONTEXTLY</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">LEXIS AI</div>
-            <div class="tech-sep">&bull;</div>
-            <!-- Duplicate for seamless loop -->
-            <div class="tech-item">LUMINA DENTAL STUDIO</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">OXFORD WRESTLING ACADEMY</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">CENTRAL OXFORD MOSQUE SOCIETY</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">COUNTER COMBAT CLUB</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">FORMA FOOTBALL</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">CONTEXTLY</div>
-            <div class="tech-sep">&bull;</div>
-            <div class="tech-item">LEXIS AI</div>
-            <div class="tech-sep">&bull;</div>
+    <!-- Calm Editorial Client Roster (Replaces Infinite Marquee) -->
+    <div class="client-roster reveal" aria-label="Recent client platforms">
+        <div class="container client-roster-inner">
+            <span class="roster-label mono">SHIPPED FOR</span>
+            <div class="roster-list mono">
+                <span>Lumina Dental</span>
+                <span>Oxford Wrestling</span>
+                <span>Central Oxford Mosque</span>
+                <span>Counter Combat</span>
+                <span>Forma Football</span>
+                <span>Contextly</span>
+                <span>Lexis AI</span>
+            </div>
         </div>
     </div>
 
-    <!-- Services Section -->
+    <!-- Services Section (Asymmetric Editorial Ledger) -->
     <section id="services" class="services">
-        <div class="container">
-            <div class="section-header section-header-left reveal">
+        <div class="container services-ledger">
+            <div class="services-sticky-col reveal">
                 <span class="section-eyebrow mono">01 // SERVICES</span>
                 <h2 class="section-title">What I <span class="serif-italic">build</span></h2>
-                <p class="section-subtitle">Practical, hand-coded websites structured around your customers—never bloated templates.</p>
+                <p class="section-subtitle">Hand-coded websites structured around your customers—never bloated page builders or cookie-cutter themes.</p>
+                <p class="services-footnote mono">No WordPress themes &bull; No junior handoffs &bull; Full code ownership</p>
             </div>
-            <div class="services-grid reveal">
-                <div class="service-card service-card-wide">
-                    <div class="service-card-top">
-                        <span class="service-num mono">01</span>
-                        <span class="service-timeline mono">1–2 Weeks</span>
+            <div class="services-rows reveal">
+                <div class="service-row">
+                    <div class="service-row-meta mono">
+                        <span class="service-num">01</span>
+                        <span class="service-timeline">1–2 Weeks</span>
                     </div>
-                    <div>
+                    <div class="service-row-body">
                         <h3 class="service-heading">Business &amp; Marketing Websites</h3>
                         <p class="service-copy">Custom-designed and coded from scratch so your business looks credible from the first second. Built mobile-first with clean SEO structure and clear calls to action.</p>
+                        <a href="#projects" class="service-link mono">See live examples &rarr;</a>
                     </div>
-                    <a href="#projects" class="btn btn-outline btn-sm" style="align-self: flex-start;">See Live Examples</a>
                 </div>
-                <div class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-num mono">02</span>
-                        <span class="service-timeline mono">2–3 Weeks</span>
+                <div class="service-row">
+                    <div class="service-row-meta mono">
+                        <span class="service-num">02</span>
+                        <span class="service-timeline">2–3 Weeks</span>
                     </div>
-                    <div>
+                    <div class="service-row-body">
                         <h3 class="service-heading">Booking, Forms &amp; Member Portals</h3>
                         <p class="service-copy">Live appointment calendars, class timetables, Sanity CMS editing, and database-backed web apps wired straight into your workflow.</p>
+                        <a href="#contact" class="service-link mono">Discuss features &rarr;</a>
                     </div>
-                    <a href="#contact" class="btn btn-outline btn-sm" style="align-self: flex-start;">Discuss Features</a>
                 </div>
-                <div class="service-card">
-                    <div class="service-card-top">
-                        <span class="service-num mono">03</span>
-                        <span class="service-timeline mono">1 Week</span>
+                <div class="service-row">
+                    <div class="service-row-meta mono">
+                        <span class="service-num">03</span>
+                        <span class="service-timeline">1 Week</span>
                     </div>
-                    <div>
+                    <div class="service-row-body">
                         <h3 class="service-heading">Site Speed &amp; Redesigns</h3>
                         <p class="service-copy">Already have a sluggish or dated website? I'll audit what's costing you enquiries, sharpen the layout, and rebuild it for fast mobile loading.</p>
+                        <a href="#contact" class="service-link mono">Request an audit &rarr;</a>
                     </div>
-                    <a href="#contact" class="btn btn-outline btn-sm" style="align-self: flex-start;">Request an Audit</a>
                 </div>
             </div>
         </div>
@@ -346,10 +332,10 @@
                             <source srcset="./assets/numayr-malik.webp" type="image/webp">
                             <img src="./assets/numayr-malik.jpg" alt="Numayr Malik - Web Designer & Developer in Oxford" class="about-img" width="500" height="500" loading="lazy" decoding="async">
                         </picture>
-                        <div class="location-tag mono">
-                            <span class="pulse-dot"></span>
-                            OXFORD, UK &middot; INDEPENDENT DEV
-                        </div>
+                        <figcaption class="about-caption mono">
+                            <span>Numayr Malik &mdash; Oxford, UK</span>
+                            <span>Independent Web Developer</span>
+                        </figcaption>
                     </div>
                 </div>
                 <div class="about-content-column reveal-child">
