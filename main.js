@@ -17,12 +17,7 @@ import {
 } from './src/js/ui.js';
 import { 
     initRevealAnimations, 
-    initCustomCursor, 
-    initHeroEffects, 
-    initTilts,
-    initHeroAnimations,
-    initMagneticButtons,
-    initMarqueePerformance
+    initCustomCursor
 } from './src/js/animations.js';
 import { initContactForm } from './src/js/forms.js';
 
@@ -46,11 +41,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // 4. Visual effects & animations
     initRevealAnimations();
     initCustomCursor();
-    initHeroEffects();
-    initTilts(); 
-    initHeroAnimations();
-    initMagneticButtons();
-    initMarqueePerformance();
     
     // 5. Functional components
     initContactForm();

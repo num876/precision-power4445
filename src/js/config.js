@@ -1,6 +1,6 @@
 export const SCROLL_CONFIG = {
-    // lerp smoothing feels more responsive than a fixed 1.2s duration
-    lerp: 0.12,
+    // Snappy lerp smoothing for responsive mouse-wheel scrolling
+    lerp: 0.15,
     orientation: 'vertical',
     gestureOrientation: 'vertical',
     smoothWheel: true,
