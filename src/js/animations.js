@@ -234,7 +234,7 @@ const MOBILE_REVEAL_TARGETS = [
 
 function initMobileScrollReveal() {
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    if (reduceMotion) return;
 
     const targets = [...document.querySelectorAll(MOBILE_REVEAL_TARGETS)]
         .filter(el => !el.closest('.hero'));
@@ -246,25 +246,56 @@ function initMobileScrollReveal() {
 
     pending.forEach(el => el.classList.add('m-reveal'));
 
-    const observer = new IntersectionObserver((entries) => {
-        // Stagger only elements entering in the same frame (e.g. a grid row)
+    // Deterministic reveal: on each scroll frame, reveal EVERY pending element
+    // whose top is above the trigger line - including ones already scrolled
+    // past. (IntersectionObserver can miss elements skipped by a fast flick or
+    // anchor jump, leaving them stuck at opacity 0 = blank sections.)
+    const remaining = new Set(pending);
+    let ticking = false;
+
+    const check = () => {
+        ticking = false;
+        const trigger = window.innerHeight * 0.92;
+        // Batch all layout reads first, then all writes (no layout thrash)
+        const due = [];
+        remaining.forEach(el => {
+            const r = el.getBoundingClientRect();
+            if (r.top < trigger) due.push([el, r.bottom <= 0]);
+        });
+
         let i = 0;
-        entries.forEach(entry => {
-            if (!entry.isIntersecting) return;
-            const el = entry.target;
-            el.style.transitionDelay = `${Math.min(i++, 4) * 60}ms`;
+        due.forEach(([el, alreadyPast]) => {
+            remaining.delete(el);
+            if (alreadyPast) {
+                // Off-screen above: show instantly, no animation needed
+                el.classList.remove('m-reveal');
+                return;
+            }
+            const delay = Math.min(i++, 4) * 60;
+            el.style.transitionDelay = `${delay}ms`;
             el.classList.add('m-in');
-            observer.unobserve(el);
-            // Clean up so hover/tap transitions aren't delayed afterwards
-            const cleanup = (e) => {
-                if (e.target !== el || e.propertyName !== 'transform') return;
-                el.removeEventListener('transitionend', cleanup);
+            // Clean up so later hover/tap transitions aren't delayed
+            setTimeout(() => {
                 el.style.transitionDelay = '';
                 el.classList.remove('m-reveal', 'm-in');
-            };
-            el.addEventListener('transitionend', cleanup);
+            }, 500 + delay);
         });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.01 });
 
-    pending.forEach(el => observer.observe(el));
+        if (!remaining.size) {
+            window.removeEventListener('scroll', onScroll);
+            window.removeEventListener('resize', onScroll);
+        }
+    };
+
+    const onScroll = () => {
+        if (!ticking) {
+            ticking = true;
+            requestAnimationFrame(check);
+        }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    // Handles browser scroll-restoration on reload / back navigation
+    onScroll();
 }

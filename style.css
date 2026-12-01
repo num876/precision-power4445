@@ -1075,7 +1075,7 @@ section {
 
 @media screen and (max-width: 768px) {
   :root {
-    --spacing-xl: 3.5rem;
+    --spacing-xl: 3rem;
     --glass-blur: 6px;
     --glass-bg: hsla(220, 30%, 10%, 0.85);
   }
