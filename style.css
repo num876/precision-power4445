@@ -62,16 +62,17 @@ body {
 
 h1, h2, h3, h4 {
   font-family: 'Plus Jakarta Sans', sans-serif;
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.025em;
   color: var(--text-main);
 }
 
 .serif-italic {
-  font-family: 'Instrument Serif', Georgia, serif;
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: 'Syne', sans-serif;
+  font-style: normal;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  font-size: 0.96em;
   color: var(--accent-primary);
 }
 
@@ -230,23 +231,44 @@ section, footer {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  font-size: 1.05rem;
-  letter-spacing: -0.02em;
   color: var(--text-main);
 }
 
 .logo-mark {
-  color: var(--accent-primary);
   flex-shrink: 0;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.logo-wordmark {
-  font-weight: 400;
+.logo:hover .logo-mark {
+  transform: scale(1.05);
+}
+
+.logo-inline {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  line-height: 1;
+}
+
+.logo-prefix {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
   color: var(--text-muted);
 }
-.logo-wordmark strong {
+
+.logo-name {
+  font-family: 'Syne', sans-serif;
+  font-style: normal;
+  font-size: 1.28rem;
   font-weight: 700;
+  letter-spacing: -0.03em;
   color: var(--text-main);
+}
+
+.logo-dot {
+  color: var(--accent-primary);
 }
 
 .nav-meta {
@@ -1553,6 +1575,10 @@ textarea.form-input {
     height: 60px;
     padding: 0 10px 0 18px;
   }
+  .logo { gap: 8px; }
+  .logo-mark { width: 28px; height: 22px; }
+  .logo-prefix { font-size: 0.94rem; }
+  .logo-name { font-size: 1.15rem; }
   .nav-meta, .nav-links { display: none !important; }
 
   .hamburger {
@@ -1886,4 +1912,121 @@ textarea.form-input {
   .service-row-meta { flex-direction: row; align-items: center; justify-content: space-between; }
   .roster-list { gap: 8px 16px; font-size: 0.72rem; }
   .about-caption { flex-direction: column; gap: 2px; }
+}
+
+/* ==========================================================================
+   18. HERO BACKGROUND: WARM HORIZON WASH & EDITORIAL HAIRLINES
+   Pure CSS, zero blur filters, compositor-only animation on desktop,
+   lighter static backdrop on mobile.
+   ========================================================================== */
+.hero-horizon-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.horizon-hairlines {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(to right, rgba(243, 240, 232, 0.035) 1px, transparent 1px);
+  background-size: 96px 100%;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 20%, transparent 85%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, black 20%, transparent 85%);
+}
+
+.horizon-wash {
+  position: absolute;
+  right: -8%;
+  bottom: -24%;
+  width: 720px;
+  height: 720px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224, 122, 56, 0.16) 0%, rgba(224, 122, 56, 0.05) 42%, rgba(224, 122, 56, 0) 70%);
+  will-change: transform, opacity;
+  animation: horizon-breathe 10s ease-in-out infinite;
+}
+
+@keyframes horizon-breathe {
+  0%, 100% {
+    opacity: 0.65;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: translate3d(-18px, -12px, 0) scale(1.06);
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .horizon-hairlines {
+    background-size: 64px 100%;
+    opacity: 0.7;
+  }
+  .horizon-wash {
+    animation: none;
+    will-change: auto;
+    width: 420px;
+    height: 420px;
+    right: -25%;
+    bottom: -10%;
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .horizon-wash { animation: none !important; }
+}
+
+/* ==========================================================================
+   19. SITE-WIDE EDITORIAL HAIRLINES & STATIC HORIZON WASHES
+   Extends the hero visual language across every section using pure static
+   CSS backgrounds (zero extra DOM nodes, zero JS, zero blur/animation cost).
+   ========================================================================== */
+body {
+  background-image: linear-gradient(to right, rgba(243, 240, 232, 0.026) 1px, transparent 1px);
+  background-size: 96px 100%;
+  background-position: top center;
+}
+
+/* Remove duplicate hairlines inside hero since body now carries them site-wide */
+.horizon-hairlines {
+  display: none;
+}
+
+/* Let darker bands stay subtly translucent so continuous hairlines run edge-to-edge */
+.process-lab,
+.projects,
+.footer {
+  background-color: rgba(8, 8, 10, 0.68);
+}
+
+.about-me {
+  background-color: transparent;
+  background-image: radial-gradient(circle 540px at 8% 50%, rgba(224, 122, 56, 0.08) 0%, rgba(224, 122, 56, 0) 72%);
+}
+
+.projects {
+  background-image: radial-gradient(circle 620px at 92% 22%, rgba(224, 122, 56, 0.075) 0%, rgba(224, 122, 56, 0) 72%);
+}
+
+.footer {
+  background-image: radial-gradient(circle 560px at 14% 85%, rgba(224, 122, 56, 0.09) 0%, rgba(224, 122, 56, 0) 72%);
+}
+
+@media screen and (max-width: 768px) {
+  body {
+    background-size: 64px 100%;
+    background-image: linear-gradient(to right, rgba(243, 240, 232, 0.02) 1px, transparent 1px);
+  }
+  .about-me {
+    background-image: radial-gradient(circle 320px at 15% 30%, rgba(224, 122, 56, 0.07) 0%, rgba(224, 122, 56, 0) 72%);
+  }
+  .projects {
+    background-image: radial-gradient(circle 340px at 85% 15%, rgba(224, 122, 56, 0.06) 0%, rgba(224, 122, 56, 0) 72%);
+  }
+  .footer {
+    background-image: radial-gradient(circle 340px at 20% 80%, rgba(224, 122, 56, 0.07) 0%, rgba(224, 122, 56, 0) 72%);
+  }
 }
